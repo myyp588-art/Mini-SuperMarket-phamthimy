@@ -1,5 +1,6 @@
 Hệ Thống Quản Lý Siêu Thị Mini (MiniSupermarket System)
 Sinh viên thực hiện: Phạm Thị My
+Mã SSV: 2124110219
 Nội dung: Thực hành Buổi 1 - Lập trình Ứng dụng .NET Core (ASP.NET Core Web API & WinForms Client)
 1. Cấu trúc Solution
 MiniSupermarket.API: Backend RESTful Web API, quản lý dữ liệu In-Memory và tích hợp Swagger UI.
