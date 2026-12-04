@@ -36,9 +36,10 @@ namespace MiniSupermarket.API.Controllers
                 return BadRequest(new { message = "Vui lòng nhập tên hoặc số điện thoại cần tìm!" });
             }
 
+            var searchTerm = keyword.Trim();
             var result = _customers
-                .Where(c => c.CustomerName.Contains(keyword.Trim(), StringComparison.OrdinalIgnoreCase)
-                    || c.PhoneNumber.Contains(keyword.Trim(), StringComparison.OrdinalIgnoreCase))
+                .Where(c => c.CustomerName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)
+                    || c.PhoneNumber.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
                 .ToList();
             return Ok(result);
         }
@@ -75,6 +76,7 @@ namespace MiniSupermarket.API.Controllers
             {
                 return BadRequest(new { message = "Tên khách hàng và số điện thoại không được để trống!" });
             }
+
             updateCustomer.CustomerName = updateCustomer.CustomerName.Trim();
             updateCustomer.PhoneNumber = updateCustomer.PhoneNumber.Trim();
             if (_customers.Any(c => c.CustomerId != id

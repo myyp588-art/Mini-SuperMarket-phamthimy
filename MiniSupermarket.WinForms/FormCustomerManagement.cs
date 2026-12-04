@@ -13,6 +13,48 @@ namespace MiniSupermarket.WinForms
         public FormCustomerManagement()
         {
             InitializeComponent();
+            ApplyVisualStyle();
+        }
+
+        private void ApplyVisualStyle()
+        {
+            BackColor = Color.FromArgb(245, 248, 252);
+            foreach (Label label in new[]
+            {
+                lblCustomerId, lblCustomerName, lblPhoneNumber, lblAddress,
+                lblRewardPoints, lblMembershipRank, lblKeyword
+            })
+            {
+                label.ForeColor = Color.FromArgb(38, 63, 91);
+                label.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            }
+
+            StyleButton(btnLoad, Color.FromArgb(71, 105, 135));
+            StyleButton(btnAdd, Color.FromArgb(39, 151, 110));
+            StyleButton(btnUpdate, Color.FromArgb(48, 119, 190));
+            StyleButton(btnDelete, Color.FromArgb(205, 76, 76));
+            StyleButton(btnSearch, Color.FromArgb(120, 89, 170));
+
+            dgvCustomers.BackgroundColor = Color.White;
+            dgvCustomers.BorderStyle = BorderStyle.None;
+            dgvCustomers.EnableHeadersVisualStyles = false;
+            dgvCustomers.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(38, 83, 128);
+            dgvCustomers.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvCustomers.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgvCustomers.DefaultCellStyle.SelectionBackColor = Color.FromArgb(207, 229, 250);
+            dgvCustomers.DefaultCellStyle.SelectionForeColor = Color.FromArgb(30, 50, 70);
+            dgvCustomers.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(242, 247, 252);
+            dgvCustomers.GridColor = Color.FromArgb(220, 228, 237);
+        }
+
+        private static void StyleButton(Button button, Color backColor)
+        {
+            button.UseVisualStyleBackColor = false;
+            button.BackColor = backColor;
+            button.ForeColor = Color.White;
+            button.FlatStyle = FlatStyle.Flat;
+            button.FlatAppearance.BorderSize = 0;
+            button.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         }
 
         private async void FormCustomerManagement_Load(object sender, EventArgs e)
