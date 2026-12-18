@@ -6,11 +6,6 @@ namespace MiniSupermarket.WinForms
     public partial class FormCategoryManagement : Form
     {
 
-        private static readonly HttpClient _client = new HttpClient
-        {
-            BaseAddress = new Uri("https://localhost:7298/api/")
-        };
-
         public FormCategoryManagement()
         {
             InitializeComponent();
@@ -31,6 +26,7 @@ namespace MiniSupermarket.WinForms
             StyleButton(btnUpdate, Color.FromArgb(48, 119, 190));
             StyleButton(btnDelete, Color.FromArgb(205, 76, 76));
             StyleButton(btnSearch, Color.FromArgb(120, 89, 170));
+            btnDelete.Visible = SessionManager.IsAdmin;
 
             dgvCategories.BackgroundColor = Color.White;
             dgvCategories.BorderStyle = BorderStyle.None;
@@ -66,12 +62,24 @@ namespace MiniSupermarket.WinForms
             try
             {
                 // Gửi request GET tới endpoint "categories", tự động giải tuần tự hóa chuỗi JSON thành List<CategoryDto>
-                var categories = await _client.GetFromJsonAsync<List<CategoryDto>>("categories");
+                var categories = await ApiClientService.GetFromJsonAsync<List<CategoryDto>>("categories");
                 dgvCategories.DataSource = categories; // Gán nguồn dữ liệu cho bảng hiển thị
             }
-            catch (Exception ex)
+            catch (HttpRequestException ex)
             {
-                MessageBox.Show("Lỗi kết nối Server: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ShowRequestError(ex);
+            }
+            catch (TaskCanceledException ex)
+            {
+                ApiClientService.ShowTimeoutError("danh mục", ex);
+            }
+            catch (System.Text.Json.JsonException ex)
+            {
+                MessageBox.Show("Dữ liệu danh mục từ API không hợp lệ: " + ex.Message, "Lỗi dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Yêu cầu đăng nhập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -107,17 +115,32 @@ namespace MiniSupermarket.WinForms
                 CategoryName = txtCategoryName.Text.Trim(),
                 Description = txtDescription.Text.Trim()
             };
-            // Gửi request POST kèm theo đối tượng dạng JSON
-            var response = await _client.PostAsJsonAsync("categories", newCat);
-            if (response.IsSuccessStatusCode)
+            try
             {
-                MessageBox.Show("Thêm mới thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                await LoadDataAsync(); // Tải lại danh sách mới
-                ClearInputs();         // Xóa sạch ô nhập
+                // Gửi request POST kèm theo đối tượng dạng JSON
+                using var response = await ApiClientService.GetAuthenticatedClient().PostAsJsonAsync("categories", newCat);
+                if (response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show("Thêm mới thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    await LoadDataAsync(); // Tải lại danh sách mới
+                    ClearInputs();         // Xóa sạch ô nhập
+                }
+                else
+                {
+                    await ApiClientService.ShowApiResponseErrorAsync("Thêm danh mục thất bại", "danh mục", response);
+                }
             }
-            else
+            catch (HttpRequestException ex)
             {
-                MessageBox.Show("Thêm mới thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowRequestError(ex);
+            }
+            catch (TaskCanceledException ex)
+            {
+                ApiClientService.ShowTimeoutError("danh mục", ex);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Yêu cầu đăng nhập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -140,17 +163,32 @@ namespace MiniSupermarket.WinForms
                 CategoryName = txtCategoryName.Text.Trim(),
                 Description = txtDescription.Text.Trim()
             };
-            // Gửi request PUT kèm ID trên đường dẫn URI
-            var response = await _client.PutAsJsonAsync($"categories/{id}", updateCat);
-            if (response.IsSuccessStatusCode)
+            try
             {
-                MessageBox.Show("Cập nhật thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                await LoadDataAsync();
-                ClearInputs();
+                // Gửi request PUT kèm ID trên đường dẫn URI
+                using var response = await ApiClientService.GetAuthenticatedClient().PutAsJsonAsync($"categories/{id}", updateCat);
+                if (response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show("Cập nhật thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    await LoadDataAsync();
+                    ClearInputs();
+                }
+                else
+                {
+                    await ApiClientService.ShowApiResponseErrorAsync("Cập nhật danh mục thất bại", "danh mục", response);
+                }
             }
-            else
+            catch (HttpRequestException ex)
             {
-                MessageBox.Show("Cập nhật thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowRequestError(ex);
+            }
+            catch (TaskCanceledException ex)
+            {
+                ApiClientService.ShowTimeoutError("danh mục", ex);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Yêu cầu đăng nhập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -165,16 +203,36 @@ namespace MiniSupermarket.WinForms
             var confirm = MessageBox.Show($"Bạn có chắc muốn xóa nhóm hàng ID = {id}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (confirm == DialogResult.Yes)
             {
-                var response = await _client.DeleteAsync($"categories/{id}");
-                if (response.IsSuccessStatusCode)
+                if (!SessionManager.IsAdmin)
                 {
-                    MessageBox.Show("Xóa thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    await LoadDataAsync();
-                    ClearInputs();
+                    ShowAdminPermissionMessage();
+                    return;
                 }
-                else
+                try
                 {
-                    MessageBox.Show("Xóa thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    using var response = await ApiClientService.GetAuthenticatedClient().DeleteAsync($"categories/{id}");
+                    if (response.IsSuccessStatusCode)
+                    {
+                        MessageBox.Show("Xóa thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        await LoadDataAsync();
+                        ClearInputs();
+                    }
+                    else
+                    {
+                        await ApiClientService.ShowApiResponseErrorAsync("Xóa danh mục thất bại", "danh mục", response);
+                    }
+                }
+                catch (HttpRequestException ex)
+                {
+                    ShowRequestError(ex);
+                }
+                catch (TaskCanceledException ex)
+                {
+                    ApiClientService.ShowTimeoutError("danh mục", ex);
+                }
+                catch (InvalidOperationException ex)
+                {
+                    MessageBox.Show(ex.Message, "Yêu cầu đăng nhập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
         }
@@ -191,13 +249,35 @@ namespace MiniSupermarket.WinForms
             try
             {
                 string encodedKeyword = Uri.EscapeDataString(keyword);
-                var result = await _client.GetFromJsonAsync<List<CategoryDto>>($"categories/search?keyword={encodedKeyword}");
+                var result = await ApiClientService.GetFromJsonAsync<List<CategoryDto>>($"categories/search?keyword={encodedKeyword}");
                 dgvCategories.DataSource = result ?? new List<CategoryDto>();
             }
-            catch (Exception ex)
+            catch (HttpRequestException ex)
             {
-                MessageBox.Show("Không thể tìm kiếm danh mục: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ShowRequestError(ex);
             }
+            catch (TaskCanceledException ex)
+            {
+                ApiClientService.ShowTimeoutError("danh mục", ex);
+            }
+            catch (System.Text.Json.JsonException ex)
+            {
+                MessageBox.Show("Dữ liệu tìm kiếm danh mục từ API không hợp lệ: " + ex.Message, "Lỗi dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Yêu cầu đăng nhập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private static void ShowAdminPermissionMessage()
+        {
+            MessageBox.Show("Chức năng xóa chỉ dành cho tài khoản Admin.", "Không đủ quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        private static void ShowRequestError(HttpRequestException ex)
+        {
+            ApiClientService.ShowRequestError(ex, "danh mục");
         }
 
         // Hàm phụ trợ: Xóa trắng các ô nhập liệu sau khi thao tác xong

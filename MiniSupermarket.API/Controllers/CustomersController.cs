@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MiniSupermarket.API.Models;
 
@@ -5,6 +6,7 @@ namespace MiniSupermarket.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin,Cashier")]
     public class CustomersController : ControllerBase
     {
         private static readonly List<Customer> _customers = new()
@@ -22,10 +24,8 @@ namespace MiniSupermarket.API.Controllers
         [HttpGet("{id:int}")]
         public IActionResult GetById(int id)
         {
-            var customer = _customers.FirstOrDefault(c => c.CustomerId == id);
-            return customer is null
-                ? NotFound(new { message = "Không tìm thấy khách hàng!" })
-                : Ok(customer);
+            var customer = _customers.FirstOrDefault(item => item.CustomerId == id);
+            return customer is null ? NotFound(new { message = "Không tìm thấy khách hàng!" }) : Ok(customer);
         }
 
         [HttpGet("search")]
@@ -38,8 +38,8 @@ namespace MiniSupermarket.API.Controllers
 
             var searchTerm = keyword.Trim();
             var result = _customers
-                .Where(c => c.CustomerName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)
-                    || c.PhoneNumber.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+                .Where(item => item.CustomerName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)
+                    || item.PhoneNumber.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
                 .ToList();
             return Ok(result);
         }
@@ -54,12 +54,12 @@ namespace MiniSupermarket.API.Controllers
 
             newCustomer.CustomerName = newCustomer.CustomerName.Trim();
             newCustomer.PhoneNumber = newCustomer.PhoneNumber.Trim();
-            if (_customers.Any(c => string.Equals(c.PhoneNumber, newCustomer.PhoneNumber, StringComparison.OrdinalIgnoreCase)))
+            if (_customers.Any(item => string.Equals(item.PhoneNumber, newCustomer.PhoneNumber, StringComparison.OrdinalIgnoreCase)))
             {
                 return Conflict(new { message = "Số điện thoại này đã tồn tại trong hệ thống!" });
             }
 
-            newCustomer.CustomerId = _customers.Count > 0 ? _customers.Max(c => c.CustomerId) + 1 : 1;
+            newCustomer.CustomerId = _customers.Count > 0 ? _customers.Max(item => item.CustomerId) + 1 : 1;
             _customers.Add(newCustomer);
             return CreatedAtAction(nameof(GetById), new { id = newCustomer.CustomerId }, newCustomer);
         }
@@ -67,7 +67,7 @@ namespace MiniSupermarket.API.Controllers
         [HttpPut("{id:int}")]
         public IActionResult Update(int id, [FromBody] Customer updateCustomer)
         {
-            var customer = _customers.FirstOrDefault(c => c.CustomerId == id);
+            var customer = _customers.FirstOrDefault(item => item.CustomerId == id);
             if (customer is null)
             {
                 return NotFound(new { message = "Không tìm thấy khách hàng cần sửa!" });
@@ -79,8 +79,8 @@ namespace MiniSupermarket.API.Controllers
 
             updateCustomer.CustomerName = updateCustomer.CustomerName.Trim();
             updateCustomer.PhoneNumber = updateCustomer.PhoneNumber.Trim();
-            if (_customers.Any(c => c.CustomerId != id
-                && string.Equals(c.PhoneNumber, updateCustomer.PhoneNumber, StringComparison.OrdinalIgnoreCase)))
+            if (_customers.Any(item => item.CustomerId != id
+                && string.Equals(item.PhoneNumber, updateCustomer.PhoneNumber, StringComparison.OrdinalIgnoreCase)))
             {
                 return Conflict(new { message = "Số điện thoại này đã tồn tại trong hệ thống!" });
             }
@@ -94,9 +94,10 @@ namespace MiniSupermarket.API.Controllers
         }
 
         [HttpDelete("{id:int}")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Delete(int id)
         {
-            var customer = _customers.FirstOrDefault(c => c.CustomerId == id);
+            var customer = _customers.FirstOrDefault(item => item.CustomerId == id);
             if (customer is null)
             {
                 return NotFound(new { message = "Không tìm thấy khách hàng cần xóa!" });

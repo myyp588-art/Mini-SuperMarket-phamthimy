@@ -5,11 +5,6 @@ namespace MiniSupermarket.WinForms
 {
     public partial class FormCustomerManagement : Form
     {
-        private static readonly HttpClient _client = new HttpClient
-        {
-            BaseAddress = new Uri("https://localhost:7298/api/")
-        };
-
         public FormCustomerManagement()
         {
             InitializeComponent();
@@ -59,6 +54,14 @@ namespace MiniSupermarket.WinForms
 
         private async void FormCustomerManagement_Load(object sender, EventArgs e)
         {
+            bool isAdmin = string.Equals(SessionManager.CurrentRole, "Admin", StringComparison.OrdinalIgnoreCase);
+            btnDelete.Enabled = isAdmin;
+            if (!isAdmin)
+            {
+                btnDelete.Text = "Xóa (Chỉ Admin)";
+            }
+
+            Text = $"Quản lý khách hàng - Quyền: {SessionManager.CurrentRole}";
             await LoadCustomersAsync();
         }
 
@@ -66,7 +69,7 @@ namespace MiniSupermarket.WinForms
         {
             try
             {
-                var customers = await _client.GetFromJsonAsync<List<CustomerDto>>("customers");
+                var customers = await ApiClientService.GetFromJsonAsync<List<CustomerDto>>("customers");
                 dgvCustomers.DataSource = customers ?? new List<CustomerDto>();
             }
             catch (HttpRequestException ex)
@@ -122,7 +125,7 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                using var response = await _client.PostAsJsonAsync("customers", newCustomer);
+                using var response = await ApiClientService.GetAuthenticatedClient().PostAsJsonAsync("customers", newCustomer);
                 if (!response.IsSuccessStatusCode)
                 {
                     await ShowApiErrorAsync("Thêm khách hàng thất bại", response);
@@ -167,7 +170,7 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                using var response = await _client.PutAsJsonAsync($"customers/{id}", updateCustomer);
+                using var response = await ApiClientService.GetAuthenticatedClient().PutAsJsonAsync($"customers/{id}", updateCustomer);
                 if (!response.IsSuccessStatusCode)
                 {
                     await ShowApiErrorAsync("Cập nhật khách hàng thất bại", response);
@@ -196,6 +199,12 @@ namespace MiniSupermarket.WinForms
                 return;
             }
 
+            if (!SessionManager.IsAdmin)
+            {
+                MessageBox.Show("Chức năng xóa chỉ dành cho tài khoản Admin.", "Không đủ quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             var confirm = MessageBox.Show($"Bạn có chắc muốn xóa khách hàng ID = {id}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (confirm != DialogResult.Yes)
             {
@@ -204,7 +213,7 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                using var response = await _client.DeleteAsync($"customers/{id}");
+                using var response = await ApiClientService.GetAuthenticatedClient().DeleteAsync($"customers/{id}");
                 if (!response.IsSuccessStatusCode)
                 {
                     await ShowApiErrorAsync("Xóa khách hàng thất bại", response);
@@ -237,7 +246,7 @@ namespace MiniSupermarket.WinForms
             try
             {
                 string encodedKeyword = Uri.EscapeDataString(keyword);
-                var customers = await _client.GetFromJsonAsync<List<CustomerDto>>($"customers/search?keyword={encodedKeyword}");
+                var customers = await ApiClientService.GetFromJsonAsync<List<CustomerDto>>($"customers/search?keyword={encodedKeyword}");
                 dgvCustomers.DataSource = customers ?? new List<CustomerDto>();
             }
             catch (HttpRequestException ex)
@@ -257,28 +266,60 @@ namespace MiniSupermarket.WinForms
         private bool TryGetCustomerInput(out int points)
         {
             points = 0;
-            if (string.IsNullOrWhiteSpace(txtCustomerName.Text) || string.IsNullOrWhiteSpace(txtPhoneNumber.Text))
+            string customerName = txtCustomerName.Text.Trim();
+            string phoneNumber = txtPhoneNumber.Text.Trim();
+            if (string.IsNullOrWhiteSpace(customerName) || string.IsNullOrWhiteSpace(phoneNumber))
             {
-                MessageBox.Show("Vui lòng nhập tên và số điện thoại khách hàng.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Vui lòng nhập họ tên và số điện thoại khách hàng.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
-            if (!int.TryParse(txtRewardPoints.Text, out points) || points < 0)
+            if (customerName.Length < 2 || customerName.Length > 100)
             {
-                MessageBox.Show("Điểm tích lũy phải là số nguyên không âm.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Tên khách hàng phải từ 2 đến 100 ký tự.", "Dữ liệu không hợp lệ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (!System.Text.RegularExpressions.Regex.IsMatch(phoneNumber, @"^0\d{9}$"))
+            {
+                MessageBox.Show("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.", "Dữ liệu không hợp lệ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (txtAddress.Text.Length > 250)
+            {
+                MessageBox.Show("Địa chỉ không được vượt quá 250 ký tự.", "Dữ liệu không hợp lệ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (!int.TryParse(txtRewardPoints.Text, out points) || points is < 0 or > 1000000)
+            {
+                MessageBox.Show("Điểm tích lũy phải là số nguyên từ 0 đến 1.000.000.", "Dữ liệu không hợp lệ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
             return true;
         }
 
-        private async Task ShowApiErrorAsync(string operation, HttpResponseMessage response)
+        private static Task ShowApiErrorAsync(string operation, HttpResponseMessage response)
         {
-            string details = await response.Content.ReadAsStringAsync();
-            MessageBox.Show($"{operation} (HTTP {(int)response.StatusCode}): {details}", "Lỗi API", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return ApiClientService.ShowApiResponseErrorAsync(operation, "khách hàng", response);
         }
 
         private static void ShowConnectionError(Exception ex)
         {
-            MessageBox.Show("Không thể kết nối đến API khách hàng: " + ex.Message, "Lỗi kết nối", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            if (ex is HttpRequestException requestException)
+            {
+                ApiClientService.ShowRequestError(requestException, "khách hàng");
+                return;
+            }
+
+            if (ex is TaskCanceledException timeoutException)
+            {
+                ApiClientService.ShowTimeoutError("khách hàng", timeoutException);
+                return;
+            }
+
+            MessageBox.Show(
+                $"Không thể kết nối đến API khách hàng tại {ApiClientService.ApiBaseAddress}: {ex.Message}",
+                "Lỗi kết nối",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
         }
 
         private void ClearInputs()
