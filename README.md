@@ -100,6 +100,7 @@ Nếu dùng SQL Server Express, thay `Server=localhost` thành `Server=localhost
 
 Các tệp migration đã có trong thư mục `MiniSupermarket.API/Migrations`. Trong Visual Studio mở **Tools -> NuGet Package Manager -> Package Manager Console**, chọn `MiniSupermarket.API` ở **Default project**, rồi chạy:
 
+
 ```powershell
 Update-Database
 ```
@@ -126,5 +127,6 @@ Khi thay đổi model trong tương lai, tạo migration mới bằng `Add-Migra
 6. Trên Swagger đăng nhập `admin01 / 123456`, Authorize bằng JWT rồi kiểm tra GET Categories/Customers. Request chưa đăng nhập phải trả 401; Cashier gọi endpoint Admin hoặc DELETE phải trả 403. Kiểm tra POST/PUT dữ liệu không hợp lệ trả 400.
 7. Khởi chạy WinForms sau khi API hoạt động, đăng nhập bằng tài khoản Admin hoặc Cashier trong danh sách ở trên, thử CRUD Categories/Customers. Chỉ Admin được xóa. Đóng và khởi động lại API, rồi tải lại để xác nhận thay đổi vẫn lưu trong SQL Server.
 
-Các bảng được lưu trong SQL Server database `HanaShopDb`. API và giao diện CRUD hiện tập trung vào Categories và Customers; bảng Products, Users, Orders, OrderDetails được tạo và seed/cấu hình quan hệ để sẵn sàng cho các phân hệ tiếp theo.
+Các bảng được lưu trong SQL Server database `HanaShopDb`. API và giao diện CRUD hiện tập trung vào Categories và Customers; bảng Products, Users, Orders, OrderDetails được tạo và seed/cấu hình quan hệ để sẵn sàng cho các phân hệ tiếp theo. `Bearer <token>`.
+
 
