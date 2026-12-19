@@ -1,5 +1,7 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MiniSupermarket.API.Data;
 using MiniSupermarket.API.Models;
 
 namespace MiniSupermarket.API.Controllers
@@ -9,86 +11,111 @@ namespace MiniSupermarket.API.Controllers
     [Authorize(Roles = "Admin,Cashier")]
     public class CategoriesController : ControllerBase
     {
-        private static readonly List<Category> _categories = new()
+        private readonly SupermarketDbContext _context;
+
+        public CategoriesController(SupermarketDbContext context)
         {
-            new Category { CategoryId = 1, CategoryName = "Bánh kẹo & Đồ ăn vặt", Description = "Snack, bánh quy, kẹo dẻo" },
-            new Category { CategoryId = 2, CategoryName = "Nước giải khát & Trà", Description = "Nước ngọt, nước khoáng, trà" },
-            new Category { CategoryId = 3, CategoryName = "Sữa & Sản phẩm từ sữa", Description = "Sữa tươi, sữa chua, phô mai" },
-            new Category { CategoryId = 4, CategoryName = "Mì gói & Thực phẩm ăn liền", Description = "Mì ăn liền, phở khô, cháo gói" },
-            new Category { CategoryId = 5, CategoryName = "Gia vị & Dầu ăn", Description = "Nước mắm, hạt nêm, dầu thực vật" }
-        };
+            _context = context;
+        }
 
         [HttpGet]
-        public IActionResult GetAll() => Ok(_categories);
-
-        [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        public async Task<IActionResult> GetAll()
         {
-            var category = _categories.FirstOrDefault(item => item.CategoryId == id);
-            return category is null ? NotFound(new { message = "Không tìm thấy nhóm hàng!" }) : Ok(category);
+            var categories = await _context.Categories.AsNoTracking().ToListAsync();
+            return Ok(categories);
+        }
+
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var category = await _context.Categories.AsNoTracking()
+                .FirstOrDefaultAsync(item => item.CategoryId == id);
+            return category is null
+                ? NotFound(new { message = "Không tìm thấy nhóm hàng trong CSDL!" })
+                : Ok(category);
         }
 
         [HttpGet("search")]
-        public IActionResult Search([FromQuery] string keyword)
+        public async Task<IActionResult> Search([FromQuery] string keyword)
         {
             if (string.IsNullOrWhiteSpace(keyword))
             {
-                return BadRequest(new { message = "Vui lòng nhập từ khóa!" });
+                return BadRequest(new { message = "Vui lòng nhập từ khóa tìm kiếm!" });
             }
 
-            var result = _categories
-                .Where(item => item.CategoryName.Contains(keyword, StringComparison.OrdinalIgnoreCase))
-                .ToList();
-            return Ok(result);
+            var searchTerm = keyword.Trim();
+            var categories = await _context.Categories.AsNoTracking()
+                .Where(category => category.CategoryName.Contains(searchTerm))
+                .ToListAsync();
+            return Ok(categories);
         }
 
         [HttpPost]
-        public IActionResult Create([FromBody] Category newCategory)
+        public async Task<IActionResult> Create([FromBody] Category newCategory)
         {
-            if (string.IsNullOrWhiteSpace(newCategory.CategoryName))
+            if (!ModelState.IsValid)
             {
-                return BadRequest(new { message = "Tên không được trống!" });
+                return BadRequest(ModelState);
             }
 
-            newCategory.CategoryId = _categories.Count > 0 ? _categories.Max(item => item.CategoryId) + 1 : 1;
-            _categories.Add(newCategory);
+            newCategory.CategoryName = newCategory.CategoryName.Trim();
+            _context.Categories.Add(newCategory);
+            await _context.SaveChangesAsync();
             return CreatedAtAction(nameof(GetById), new { id = newCategory.CategoryId }, newCategory);
         }
 
-        [HttpPut("{id}")]
-        public IActionResult Update(int id, [FromBody] Category updateCategory)
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> Update(int id, [FromBody] Category updateCategory)
         {
-            var category = _categories.FirstOrDefault(item => item.CategoryId == id);
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var category = await _context.Categories.FindAsync(id);
             if (category is null)
             {
                 return NotFound(new { message = "Không tìm thấy nhóm hàng cần sửa!" });
             }
 
-            category.CategoryName = updateCategory.CategoryName;
+            category.CategoryName = updateCategory.CategoryName.Trim();
             category.Description = updateCategory.Description;
+            await _context.SaveChangesAsync();
             return NoContent();
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("{id:int}")]
         [Authorize(Roles = "Admin")]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var category = _categories.FirstOrDefault(item => item.CategoryId == id);
+            var category = await _context.Categories.FindAsync(id);
             if (category is null)
             {
                 return NotFound(new { message = "Không tìm thấy nhóm hàng cần xóa!" });
             }
 
-            _categories.Remove(category);
+            if (await _context.Products.AnyAsync(product => product.CategoryId == id))
+            {
+                return Conflict(new { message = "Không thể xóa danh mục đang có sản phẩm!" });
+            }
+
+            _context.Categories.Remove(category);
+            await _context.SaveChangesAsync();
             return NoContent();
         }
 
         [HttpGet("admin-dashboard")]
         [Authorize(Roles = "Admin")]
-        public IActionResult GetAdminDashboard() => Ok(new { message = "Chào mừng Admin!" });
+        public IActionResult GetAdminDashboard()
+        {
+            return Ok(new { message = "Chào mừng Admin đến với Hana Shop." });
+        }
 
         [HttpGet("staff-pos")]
         [Authorize(Roles = "Admin,Cashier")]
-        public IActionResult GetStaffPos() => Ok(new { message = "Màn hình POS Thu ngân sẵn sàng phục vụ." });
+        public IActionResult GetStaffPos()
+        {
+            return Ok(new { message = "Hana Shop POS sẵn sàng phục vụ bán hàng." });
+        }
     }
 }

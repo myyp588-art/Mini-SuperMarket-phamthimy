@@ -283,9 +283,9 @@ namespace MiniSupermarket.WinForms
                 MessageBox.Show("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.", "Dữ liệu không hợp lệ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
-            if (txtAddress.Text.Length > 250)
+            if (txtAddress.Text.Length > 200)
             {
-                MessageBox.Show("Địa chỉ không được vượt quá 250 ký tự.", "Dữ liệu không hợp lệ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Địa chỉ không được vượt quá 200 ký tự.", "Dữ liệu không hợp lệ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
             if (!int.TryParse(txtRewardPoints.Text, out points) || points is < 0 or > 1000000)

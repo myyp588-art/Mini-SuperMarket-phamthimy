@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Danh mục và Khách hàng",
+    "Projects": [
+      {
+        "Path": "MiniSupermarket.API\\MiniSupermarket.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "MiniSupermarket.WinForms\\MiniSupermarket.WinForms.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

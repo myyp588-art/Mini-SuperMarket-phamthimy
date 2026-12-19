@@ -25,9 +25,9 @@ namespace MiniSupermarket.WinForms
             btnLogin = new Button();
             btnCancel = new Button();
             SuspendLayout();
-            //
+            // 
             // lblTitle
-            //
+            // 
             lblTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(38, 83, 128);
             lblTitle.Location = new Point(32, 24);
@@ -36,34 +36,34 @@ namespace MiniSupermarket.WinForms
             lblTitle.TabIndex = 0;
             lblTitle.Text = "MINI SUPERMARKET";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
-            //
+            // 
             // lblUsername
-            //
+            // 
             lblUsername.AutoSize = true;
             lblUsername.Location = new Point(36, 90);
             lblUsername.Name = "lblUsername";
             lblUsername.Size = new Size(91, 20);
             lblUsername.TabIndex = 1;
             lblUsername.Text = "Tên tài khoản";
-            //
+            // 
             // lblPassword
-            //
+            // 
             lblPassword.AutoSize = true;
             lblPassword.Location = new Point(36, 158);
             lblPassword.Name = "lblPassword";
             lblPassword.Size = new Size(64, 20);
             lblPassword.TabIndex = 2;
             lblPassword.Text = "Mật khẩu";
-            //
+            // 
             // txtUsername
-            //
+            // 
             txtUsername.Location = new Point(36, 114);
             txtUsername.Name = "txtUsername";
             txtUsername.Size = new Size(352, 27);
             txtUsername.TabIndex = 3;
-            //
+            // 
             // txtPassword
-            //
+            // 
             txtPassword.Location = new Point(36, 182);
             txtPassword.Name = "txtPassword";
             txtPassword.PasswordChar = '*';
@@ -71,9 +71,9 @@ namespace MiniSupermarket.WinForms
             txtPassword.TabIndex = 4;
             txtPassword.UseSystemPasswordChar = true;
             txtPassword.KeyDown += txtPassword_KeyDown;
-            //
+            // 
             // btnLogin
-            //
+            // 
             btnLogin.BackColor = Color.FromArgb(39, 119, 190);
             btnLogin.FlatAppearance.BorderSize = 0;
             btnLogin.FlatStyle = FlatStyle.Flat;
@@ -85,9 +85,9 @@ namespace MiniSupermarket.WinForms
             btnLogin.Text = "Đăng nhập";
             btnLogin.UseVisualStyleBackColor = false;
             btnLogin.Click += btnLogin_Click;
-            //
+            // 
             // btnCancel
-            //
+            // 
             btnCancel.DialogResult = DialogResult.Cancel;
             btnCancel.Location = new Point(223, 238);
             btnCancel.Name = "btnCancel";
@@ -95,9 +95,9 @@ namespace MiniSupermarket.WinForms
             btnCancel.TabIndex = 6;
             btnCancel.Text = "Thoát";
             btnCancel.UseVisualStyleBackColor = true;
-            //
+            // 
             // FormLogin
-            //
+            // 
             AcceptButton = btnLogin;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
