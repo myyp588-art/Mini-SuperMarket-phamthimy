@@ -13,16 +13,40 @@ namespace MiniSupermarket.WinForms
         public FormLogin()
         {
             InitializeComponent();
-            lblUsername.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblPassword.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            CenterCard();
+        }
+
+        private void FormLogin_Load(object? sender, EventArgs e) => CenterCard();
+
+        private void FormLogin_Resize(object? sender, EventArgs e) => CenterCard();
+
+        private void CenterCard()
+        {
+            panelCard.Location = new Point(
+                Math.Max(0, (ClientSize.Width - panelCard.Width) / 2),
+                Math.Max(0, (ClientSize.Height - panelCard.Height) / 2));
+        }
+
+        private void chkShowPassword_CheckedChanged(object? sender, EventArgs e)
+        {
+            txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
+        }
+
+        private void ShowInlineError(string message)
+        {
+            lblError.Text = message;
+            lblError.Visible = true;
         }
 
         private async void btnLogin_Click(object sender, EventArgs e)
         {
+            lblError.Text = string.Empty;
+            lblError.Visible = false;
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text;
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
+                ShowInlineError("Vui lòng nhập tài khoản và mật khẩu.");
                 MessageBox.Show("Vui lòng nhập tên tài khoản và mật khẩu.", "Thiếu thông tin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -34,6 +58,7 @@ namespace MiniSupermarket.WinForms
                 using var response = await _client.PostAsJsonAsync("auth/login", new LoginRequest(username, password));
                 if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 {
+                    ShowInlineError("Sai tài khoản hoặc mật khẩu.");
                     MessageBox.Show("Sai tài khoản hoặc mật khẩu!", "Đăng nhập thất bại", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
@@ -41,6 +66,7 @@ namespace MiniSupermarket.WinForms
                 if (!response.IsSuccessStatusCode)
                 {
                     string details = await response.Content.ReadAsStringAsync();
+                    ShowInlineError($"API từ chối đăng nhập (HTTP {(int)response.StatusCode}).");
                     MessageBox.Show($"Đăng nhập thất bại (HTTP {(int)response.StatusCode}): {details}", "Lỗi API", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
@@ -58,11 +84,13 @@ namespace MiniSupermarket.WinForms
             }
             catch (HttpRequestException ex)
             {
+                ShowInlineError("Không kết nối được API. Hãy kiểm tra project API.");
                 MessageBox.Show("Không kết nối được MiniSupermarket.API tại https://localhost:7298. Hãy chạy project API trước.\n\n" + ex.Message,
                     "Lỗi kết nối", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (TaskCanceledException ex)
             {
+                ShowInlineError("Đăng nhập hết thời gian chờ. Hãy kiểm tra API và thử lại.");
                 MessageBox.Show("Yêu cầu đăng nhập hết thời gian chờ. Hãy kiểm tra API rồi thử lại.\n\n" + ex.Message,
                     "Lỗi kết nối", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }

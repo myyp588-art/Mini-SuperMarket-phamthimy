@@ -10,8 +10,7 @@ namespace MiniSupermarket.API.Models
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int OrderId { get; set; }
 
-        [Required]
-        public int CustomerId { get; set; }
+        public int? CustomerId { get; set; }
 
         [Required]
         public int UserId { get; set; }

@@ -8,7 +8,7 @@ namespace MiniSupermarket.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin,Cashier")]
+    [Authorize]
     public class CategoriesController : ControllerBase
     {
         private readonly SupermarketDbContext _context;
@@ -19,6 +19,7 @@ namespace MiniSupermarket.API.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> GetAll()
         {
             var categories = await _context.Categories.AsNoTracking().ToListAsync();
@@ -26,6 +27,7 @@ namespace MiniSupermarket.API.Controllers
         }
 
         [HttpGet("{id:int}")]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> GetById(int id)
         {
             var category = await _context.Categories.AsNoTracking()
@@ -36,6 +38,7 @@ namespace MiniSupermarket.API.Controllers
         }
 
         [HttpGet("search")]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> Search([FromQuery] string keyword)
         {
             if (string.IsNullOrWhiteSpace(keyword))
@@ -51,6 +54,7 @@ namespace MiniSupermarket.API.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> Create([FromBody] Category newCategory)
         {
             if (!ModelState.IsValid)
@@ -65,6 +69,7 @@ namespace MiniSupermarket.API.Controllers
         }
 
         [HttpPut("{id:int}")]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> Update(int id, [FromBody] Category updateCategory)
         {
             if (!ModelState.IsValid)

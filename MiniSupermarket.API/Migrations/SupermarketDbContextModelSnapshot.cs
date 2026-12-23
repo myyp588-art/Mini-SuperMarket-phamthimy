@@ -48,91 +48,91 @@ namespace MiniSupermarket.API.Migrations
                         {
                             CategoryId = 1,
                             CategoryName = "Chăm sóc da",
-                            Description = "Sữa rửa mặt, toner, serum và kem dưỡng xách tay"
+                            Description = "Serum, tinh chất và dưỡng chất phục hồi da xách tay"
                         },
                         new
                         {
                             CategoryId = 2,
                             CategoryName = "Trang điểm",
-                            Description = "Mỹ phẩm trang điểm chính hãng xách tay"
+                            Description = "Son tint, son lì và mỹ phẩm trang điểm chính hãng"
                         },
                         new
                         {
                             CategoryId = 3,
-                            CategoryName = "Chăm sóc tóc & cơ thể",
-                            Description = "Sản phẩm chăm sóc tóc, cơ thể và vệ sinh cá nhân"
+                            CategoryName = "Chăm sóc tóc",
+                            Description = "Dầu gội, dầu xả và dưỡng tóc xách tay"
                         },
                         new
                         {
                             CategoryId = 4,
-                            CategoryName = "Bánh kẹo xách tay",
-                            Description = "Bánh, kẹo và đồ ăn vặt nhập khẩu"
+                            CategoryName = "Làm sạch da",
+                            Description = "Sữa rửa mặt và sản phẩm làm sạch dịu nhẹ"
                         },
                         new
                         {
                             CategoryId = 5,
-                            CategoryName = "Đồ uống & Thực phẩm bổ sung",
-                            Description = "Đồ uống nhập khẩu và thực phẩm bổ sung"
+                            CategoryName = "Tẩy trang & làm dịu",
+                            Description = "Nước tẩy trang và sản phẩm làm dịu da"
                         },
                         new
                         {
                             CategoryId = 6,
                             CategoryName = "Chống nắng",
-                            Description = "Kem chống nắng và sản phẩm bảo vệ da"
+                            Description = "Kem chống nắng và sản phẩm bảo vệ da khỏi tia UV"
                         },
                         new
                         {
                             CategoryId = 7,
-                            CategoryName = "Mặt nạ & Dưỡng môi",
-                            Description = "Mặt nạ chăm sóc da và dưỡng môi xách tay"
+                            CategoryName = "Mặt nạ",
+                            Description = "Mặt nạ giấy, mặt nạ ngủ và cấp ẩm chuyên sâu"
                         },
                         new
                         {
                             CategoryId = 8,
-                            CategoryName = "Nước hoa & Chăm sóc cá nhân",
-                            Description = "Nước hoa mini và sản phẩm chăm sóc cá nhân"
+                            CategoryName = "Nước hoa",
+                            Description = "Nước hoa mini, chiết và nước hoa chính hãng"
                         },
                         new
                         {
                             CategoryId = 9,
-                            CategoryName = "Đồ gia dụng tiện ích",
-                            Description = "Vật dụng gia đình nhỏ gọn nhập khẩu"
+                            CategoryName = "Dụng cụ làm đẹp",
+                            Description = "Bông tẩy trang, cọ và phụ kiện trang điểm"
                         },
                         new
                         {
                             CategoryId = 10,
-                            CategoryName = "Đồ ăn tiện lợi",
-                            Description = "Mì, snack và thực phẩm tiện lợi xách tay"
+                            CategoryName = "Vệ sinh cá nhân",
+                            Description = "Gel rửa tay khô và sản phẩm vệ sinh tiện lợi"
                         },
                         new
                         {
                             CategoryId = 11,
                             CategoryName = "Dưỡng môi",
-                            Description = "Son dưỡng và sản phẩm chăm sóc môi nhập khẩu"
+                            Description = "Son dưỡng có màu, ủ môi xách tay"
                         },
                         new
                         {
                             CategoryId = 12,
-                            CategoryName = "Chăm sóc tay & chân",
-                            Description = "Kem dưỡng tay, chân và sản phẩm chăm sóc cơ thể"
+                            CategoryName = "Chăm sóc tay",
+                            Description = "Kem dưỡng da tay và chăm sóc móng"
                         },
                         new
                         {
                             CategoryId = 13,
-                            CategoryName = "Cà phê & trà nhập khẩu",
-                            Description = "Cà phê, trà và thức uống đóng gói xách tay"
+                            CategoryName = "Dưỡng ẩm chuyên sâu",
+                            Description = "Kem dưỡng ẩm, gel cấp nước"
                         },
                         new
                         {
                             CategoryId = 14,
-                            CategoryName = "Vitamin & khoáng chất",
-                            Description = "Thực phẩm bổ sung vitamin và khoáng chất"
+                            CategoryName = "Thực phẩm chức năng",
+                            Description = "Vitamin, collagen và viên uống làm đẹp"
                         },
                         new
                         {
                             CategoryId = 15,
                             CategoryName = "Xịt thơm cơ thể",
-                            Description = "Nước hoa và xịt thơm cơ thể chính hãng"
+                            Description = "Body mist và xịt thơm lưu hương"
                         });
                 });
 
@@ -180,7 +180,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 1,
-                            Address = "Phường Sài Gòn, TP. HCM",
+                            Address = "120 Lê Lợi, Phường Sài Gòn, TP. HCM",
                             CustomerName = "Nguyễn Văn A",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0901122334",
@@ -189,7 +189,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 2,
-                            Address = "Phường Xuân Hòa, TP. HCM",
+                            Address = "45 Võ Văn Tần, Phường Xuân Hòa, TP. HCM",
                             CustomerName = "Trần Thị B",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0918877665",
@@ -198,7 +198,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 3,
-                            Address = "Phường Gò Vấp, TP. HCM",
+                            Address = "218 Quang Trung, Phường Gò Vấp, TP. HCM",
                             CustomerName = "Lê Văn C",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0983344556",
@@ -207,7 +207,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 4,
-                            Address = "Phường Chợ Lớn, TP. HCM",
+                            Address = "88 Nguyễn Trãi, Phường Chợ Lớn, TP. HCM",
                             CustomerName = "Phạm Thị D",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0921122334",
@@ -216,7 +216,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 5,
-                            Address = "Phường Tân Mỹ, TP. HCM",
+                            Address = "312 Nguyễn Thị Thập, Phường Tân Mỹ, TP. HCM",
                             CustomerName = "Hoàng Văn E",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0932233445",
@@ -225,7 +225,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 6,
-                            Address = "Phường Thủ Đức, TP. HCM",
+                            Address = "54 Võ Văn Ngân, Phường Thủ Đức, TP. HCM",
                             CustomerName = "Võ Thị F",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0943344556",
@@ -234,7 +234,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 7,
-                            Address = "Phường Tân Bình, TP. HCM",
+                            Address = "196 Cộng Hòa, Phường Tân Bình, TP. HCM",
                             CustomerName = "Đặng Văn G",
                             MembershipRank = "Bạch Kim",
                             PhoneNumber = "0954455667",
@@ -243,7 +243,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 8,
-                            Address = "Phường Bình Thạnh, TP. HCM",
+                            Address = "77 Điện Biên Phủ, Phường Bình Thạnh, TP. HCM",
                             CustomerName = "Bùi Thị H",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0965566778",
@@ -252,7 +252,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 9,
-                            Address = "Phường Diên Hồng, TP. HCM",
+                            Address = "405 Lý Thường Kiệt, Phường Diên Hồng, TP. HCM",
                             CustomerName = "Đỗ Văn I",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0976677889",
@@ -261,7 +261,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 10,
-                            Address = "Phường Phú Nhuận, TP. HCM",
+                            Address = "150 Phan Xích Long, Phường Phú Nhuận, TP. HCM",
                             CustomerName = "Ngô Thị K",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0987788990",
@@ -270,7 +270,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 11,
-                            Address = "Phường Bến Thành, TP. HCM",
+                            Address = "25 Lê Thánh Tôn, Phường Bến Thành, TP. HCM",
                             CustomerName = "Nguyễn Thị Lan",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0902233445",
@@ -279,7 +279,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 12,
-                            Address = "Phường An Đông, TP. HCM",
+                            Address = "63 An Dương Vương, Phường An Đông, TP. HCM",
                             CustomerName = "Trần Minh Khang",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0913344556",
@@ -288,7 +288,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 13,
-                            Address = "Phường Tân Sơn Nhất, TP. HCM",
+                            Address = "108 Hoàng Văn Thụ, Phường Tân Sơn Nhất, TP. HCM",
                             CustomerName = "Lê Thị Ngọc",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0924455667",
@@ -297,7 +297,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 14,
-                            Address = "Phường Hiệp Bình, TP. HCM",
+                            Address = "290 Kha Vạn Cân, Phường Hiệp Bình, TP. HCM",
                             CustomerName = "Phạm Quốc Huy",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0935566778",
@@ -306,7 +306,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 15,
-                            Address = "Phường Cầu Kiệu, TP. HCM",
+                            Address = "39 Huỳnh Văn Bánh, Phường Cầu Kiệu, TP. HCM",
                             CustomerName = "Hoàng Mỹ Duyên",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0946677889",
@@ -322,7 +322,7 @@ namespace MiniSupermarket.API.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrderId"));
 
-                    b.Property<int>("CustomerId")
+                    b.Property<int?>("CustomerId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("OrderDate")
@@ -367,7 +367,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 2,
                             OrderDate = new DateTime(2026, 12, 2, 10, 30, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 259000m,
+                            TotalAmount = 185000m,
                             UserId = 2
                         },
                         new
@@ -376,7 +376,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 3,
                             OrderDate = new DateTime(2026, 12, 3, 11, 45, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 189000m,
+                            TotalAmount = 229000m,
                             UserId = 3
                         },
                         new
@@ -385,7 +385,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 4,
                             OrderDate = new DateTime(2026, 12, 4, 13, 0, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 99000m,
+                            TotalAmount = 345000m,
                             UserId = 4
                         },
                         new
@@ -394,7 +394,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 5,
                             OrderDate = new DateTime(2026, 12, 5, 14, 15, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 459000m,
+                            TotalAmount = 395000m,
                             UserId = 5
                         },
                         new
@@ -403,7 +403,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 6,
                             OrderDate = new DateTime(2026, 12, 6, 15, 30, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 179000m,
+                            TotalAmount = 469000m,
                             UserId = 6
                         },
                         new
@@ -412,7 +412,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 7,
                             OrderDate = new DateTime(2026, 12, 7, 16, 45, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 399000m,
+                            TotalAmount = 219000m,
                             UserId = 7
                         },
                         new
@@ -421,7 +421,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 8,
                             OrderDate = new DateTime(2026, 12, 8, 17, 0, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 249000m,
+                            TotalAmount = 389000m,
                             UserId = 8
                         },
                         new
@@ -430,7 +430,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 9,
                             OrderDate = new DateTime(2026, 12, 9, 9, 0, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 219000m,
+                            TotalAmount = 49000m,
                             UserId = 9
                         },
                         new
@@ -439,7 +439,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 10,
                             OrderDate = new DateTime(2026, 12, 10, 9, 30, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 159000m,
+                            TotalAmount = 65000m,
                             UserId = 10
                         },
                         new
@@ -448,7 +448,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 11,
                             OrderDate = new DateTime(2026, 12, 11, 10, 0, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 299000m,
+                            TotalAmount = 149000m,
                             UserId = 11
                         },
                         new
@@ -457,7 +457,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 12,
                             OrderDate = new DateTime(2026, 12, 12, 10, 30, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 129000m,
+                            TotalAmount = 259000m,
                             UserId = 12
                         },
                         new
@@ -466,7 +466,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 13,
                             OrderDate = new DateTime(2026, 12, 13, 11, 0, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 89000m,
+                            TotalAmount = 289000m,
                             UserId = 13
                         },
                         new
@@ -475,7 +475,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 14,
                             OrderDate = new DateTime(2026, 12, 14, 11, 30, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 119000m,
+                            TotalAmount = 169000m,
                             UserId = 14
                         },
                         new
@@ -484,7 +484,7 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 15,
                             OrderDate = new DateTime(2026, 12, 15, 12, 0, 0, 0, DateTimeKind.Utc),
                             Status = "Completed",
-                            TotalAmount = 69000m,
+                            TotalAmount = 319000m,
                             UserId = 15
                         });
                 });
@@ -532,7 +532,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 2,
                             ProductId = 2,
                             Quantity = 1,
-                            UnitPrice = 259000m
+                            UnitPrice = 185000m
                         },
                         new
                         {
@@ -540,7 +540,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 3,
                             ProductId = 3,
                             Quantity = 1,
-                            UnitPrice = 189000m
+                            UnitPrice = 229000m
                         },
                         new
                         {
@@ -548,7 +548,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 4,
                             ProductId = 4,
                             Quantity = 1,
-                            UnitPrice = 99000m
+                            UnitPrice = 345000m
                         },
                         new
                         {
@@ -556,7 +556,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 5,
                             ProductId = 5,
                             Quantity = 1,
-                            UnitPrice = 459000m
+                            UnitPrice = 395000m
                         },
                         new
                         {
@@ -564,7 +564,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 6,
                             ProductId = 6,
                             Quantity = 1,
-                            UnitPrice = 179000m
+                            UnitPrice = 469000m
                         },
                         new
                         {
@@ -572,7 +572,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 7,
                             ProductId = 7,
                             Quantity = 1,
-                            UnitPrice = 399000m
+                            UnitPrice = 219000m
                         },
                         new
                         {
@@ -580,7 +580,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 8,
                             ProductId = 8,
                             Quantity = 1,
-                            UnitPrice = 249000m
+                            UnitPrice = 389000m
                         },
                         new
                         {
@@ -588,7 +588,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 9,
                             ProductId = 9,
                             Quantity = 1,
-                            UnitPrice = 219000m
+                            UnitPrice = 49000m
                         },
                         new
                         {
@@ -596,7 +596,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 10,
                             ProductId = 10,
                             Quantity = 1,
-                            UnitPrice = 159000m
+                            UnitPrice = 65000m
                         },
                         new
                         {
@@ -604,7 +604,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 11,
                             ProductId = 11,
                             Quantity = 1,
-                            UnitPrice = 299000m
+                            UnitPrice = 149000m
                         },
                         new
                         {
@@ -612,7 +612,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 12,
                             ProductId = 12,
                             Quantity = 1,
-                            UnitPrice = 129000m
+                            UnitPrice = 259000m
                         },
                         new
                         {
@@ -620,7 +620,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 13,
                             ProductId = 13,
                             Quantity = 1,
-                            UnitPrice = 89000m
+                            UnitPrice = 289000m
                         },
                         new
                         {
@@ -628,7 +628,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 14,
                             ProductId = 14,
                             Quantity = 1,
-                            UnitPrice = 119000m
+                            UnitPrice = 169000m
                         },
                         new
                         {
@@ -636,7 +636,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderId = 15,
                             ProductId = 15,
                             Quantity = 1,
-                            UnitPrice = 69000m
+                            UnitPrice = 319000m
                         });
                 });
 
@@ -683,7 +683,7 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "8809652582089",
                             CategoryId = 1,
                             Price = 329000m,
-                            ProductName = "Tinh chất dưỡng da Beauty of Joseon",
+                            ProductName = "Tinh chất dưỡng da Beauty of Joseon Glow Serum 30ml",
                             StockQuantity = 25
                         },
                         new
@@ -691,8 +691,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 2,
                             Barcode = "8809598455532",
                             CategoryId = 2,
-                            Price = 259000m,
-                            ProductName = "Son tint môi xách tay",
+                            Price = 185000m,
+                            ProductName = "Son tint bóng Romand Juicy Lasting Tint #06",
                             StockQuantity = 30
                         },
                         new
@@ -700,8 +700,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 3,
                             Barcode = "8809612854123",
                             CategoryId = 3,
-                            Price = 189000m,
-                            ProductName = "Dầu gội thảo mộc xách tay",
+                            Price = 229000m,
+                            ProductName = "Dầu gội thảo mộc Tsubaki Premium Moist 490ml",
                             StockQuantity = 20
                         },
                         new
@@ -709,8 +709,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 4,
                             Barcode = "4901005123456",
                             CategoryId = 4,
-                            Price = 99000m,
-                            ProductName = "Bánh quy bơ nhập khẩu",
+                            Price = 345000m,
+                            ProductName = "Sữa rửa mặt tạo bọt CeraVe Foaming Cleanser 236ml",
                             StockQuantity = 40
                         },
                         new
@@ -718,8 +718,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 5,
                             Barcode = "8809652582096",
                             CategoryId = 5,
-                            Price = 459000m,
-                            ProductName = "Nước yến bổ sung dưỡng chất",
+                            Price = 395000m,
+                            ProductName = "Nước tẩy trang Bioderma Sensibio H2O hồng 500ml",
                             StockQuantity = 18
                         },
                         new
@@ -727,8 +727,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 6,
                             Barcode = "8809598455549",
                             CategoryId = 6,
-                            Price = 179000m,
-                            ProductName = "Kem chống nắng phổ rộng",
+                            Price = 469000m,
+                            ProductName = "Kem chống nắng Anessa Perfect UV Skincare Milk 60ml",
                             StockQuantity = 32
                         },
                         new
@@ -736,8 +736,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 7,
                             Barcode = "8809612854130",
                             CategoryId = 7,
-                            Price = 399000m,
-                            ProductName = "Mặt nạ dưỡng da xách tay",
+                            Price = 219000m,
+                            ProductName = "Mặt nạ giấy dưỡng ẩm Mediheal Tea Tree (hộp 10 miếng)",
                             StockQuantity = 15
                         },
                         new
@@ -745,8 +745,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 8,
                             Barcode = "8809801234567",
                             CategoryId = 8,
-                            Price = 249000m,
-                            ProductName = "Nước hoa mini nhập khẩu",
+                            Price = 389000m,
+                            ProductName = "Nước hoa mini Dior Miss Dior Blooming Bouquet 5ml",
                             StockQuantity = 22
                         },
                         new
@@ -754,8 +754,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 9,
                             Barcode = "8809801234574",
                             CategoryId = 9,
-                            Price = 219000m,
-                            ProductName = "Hộp đựng mỹ phẩm tiện ích",
+                            Price = 49000m,
+                            ProductName = "Bông tẩy trang Silcot hộp xanh Nhật Bản (82 miếng)",
                             StockQuantity = 16
                         },
                         new
@@ -763,8 +763,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 10,
                             Barcode = "8809801234581",
                             CategoryId = 10,
-                            Price = 159000m,
-                            ProductName = "Mì ly tiện lợi nhập khẩu",
+                            Price = 65000m,
+                            ProductName = "Gel rửa tay khô Bath & Body Works PocketBac 29ml",
                             StockQuantity = 28
                         },
                         new
@@ -772,8 +772,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 11,
                             Barcode = "8809456789012",
                             CategoryId = 11,
-                            Price = 299000m,
-                            ProductName = "Son dưỡng môi phục hồi",
+                            Price = 149000m,
+                            ProductName = "Son dưỡng môi có màu DHC Lip Cream 1.5g",
                             StockQuantity = 14
                         },
                         new
@@ -781,8 +781,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 12,
                             Barcode = "8809456789029",
                             CategoryId = 12,
-                            Price = 129000m,
-                            ProductName = "Kem dưỡng tay hương hoa",
+                            Price = 259000m,
+                            ProductName = "Kem dưỡng tay L'Occitane Shea Butter 30ml",
                             StockQuantity = 35
                         },
                         new
@@ -790,8 +790,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 13,
                             Barcode = "4901005123463",
                             CategoryId = 13,
-                            Price = 89000m,
-                            ProductName = "Cà phê hòa tan nhập khẩu",
+                            Price = 289000m,
+                            ProductName = "Kem dưỡng ẩm Laneige Water Bank Blue Hyaluronic 20ml",
                             StockQuantity = 45
                         },
                         new
@@ -799,8 +799,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 14,
                             Barcode = "4901005123470",
                             CategoryId = 14,
-                            Price = 119000m,
-                            ProductName = "Vitamin tổng hợp xách tay",
+                            Price = 169000m,
+                            ProductName = "Viên uống bổ sung Vitamin C DHC Nhật Bản (60 ngày)",
                             StockQuantity = 38
                         },
                         new
@@ -808,8 +808,8 @@ namespace MiniSupermarket.API.Migrations
                             ProductId = 15,
                             Barcode = "8851234567890",
                             CategoryId = 15,
-                            Price = 69000m,
-                            ProductName = "Xịt thơm cơ thể nhập khẩu",
+                            Price = 319000m,
+                            ProductName = "Xịt thơm toàn thân Victoria's Secret Bare Vanilla 250ml",
                             StockQuantity = 50
                         });
                 });
@@ -940,7 +940,7 @@ namespace MiniSupermarket.API.Migrations
                             FullName = "Nhân viên kho 01",
                             IsActive = true,
                             Password = "PBKDF2-SHA256$120000$EBESExQVFhcYGRobHB0eHw==$KMdl/MPGlvakVdHqNIZprg1ZCvrn2wkQnMoZXQPdb5s=",
-                            Role = "Cashier",
+                            Role = "Warehouse",
                             Username = "ware01"
                         },
                         new
@@ -950,7 +950,7 @@ namespace MiniSupermarket.API.Migrations
                             FullName = "Nhân viên kho 02",
                             IsActive = true,
                             Password = "PBKDF2-SHA256$120000$EBESExQVFhcYGRobHB0eHw==$KMdl/MPGlvakVdHqNIZprg1ZCvrn2wkQnMoZXQPdb5s=",
-                            Role = "Cashier",
+                            Role = "Warehouse",
                             Username = "ware02"
                         },
                         new
@@ -960,7 +960,7 @@ namespace MiniSupermarket.API.Migrations
                             FullName = "Nhân viên kho 03",
                             IsActive = true,
                             Password = "PBKDF2-SHA256$120000$EBESExQVFhcYGRobHB0eHw==$KMdl/MPGlvakVdHqNIZprg1ZCvrn2wkQnMoZXQPdb5s=",
-                            Role = "Cashier",
+                            Role = "Warehouse",
                             Username = "ware03"
                         },
                         new
@@ -970,7 +970,7 @@ namespace MiniSupermarket.API.Migrations
                             FullName = "Nhân viên kho 04",
                             IsActive = true,
                             Password = "PBKDF2-SHA256$120000$EBESExQVFhcYGRobHB0eHw==$KMdl/MPGlvakVdHqNIZprg1ZCvrn2wkQnMoZXQPdb5s=",
-                            Role = "Cashier",
+                            Role = "Warehouse",
                             Username = "ware04"
                         },
                         new
@@ -1000,7 +1000,7 @@ namespace MiniSupermarket.API.Migrations
                             FullName = "Nhân viên kho 05",
                             IsActive = true,
                             Password = "PBKDF2-SHA256$120000$EBESExQVFhcYGRobHB0eHw==$KMdl/MPGlvakVdHqNIZprg1ZCvrn2wkQnMoZXQPdb5s=",
-                            Role = "Cashier",
+                            Role = "Warehouse",
                             Username = "ware05"
                         },
                         new
@@ -1020,8 +1020,7 @@ namespace MiniSupermarket.API.Migrations
                     b.HasOne("MiniSupermarket.API.Models.Customer", "Customer")
                         .WithMany("Orders")
                         .HasForeignKey("CustomerId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("MiniSupermarket.API.Models.User", "User")
                         .WithMany("Orders")

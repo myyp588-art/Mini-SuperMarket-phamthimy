@@ -24,7 +24,7 @@ namespace MiniSupermarket.API.Models
 
         [Required]
         [StringLength(20)]
-        [RegularExpression("^(Admin|Cashier)$")]
+        [RegularExpression("^(Admin|Cashier|Warehouse)$")]
         public string Role { get; set; } = string.Empty;
 
         [Required]

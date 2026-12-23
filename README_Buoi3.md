@@ -47,7 +47,7 @@ Update-Database
 dotnet ef database update --project MiniSupermarket.API --startup-project MiniSupermarket.API
 ```
 
-Migration mới `SeedHanaShop15Rows` cập nhật dữ liệu mẫu lên đủ 15 dòng mỗi bảng. Không cần tạo migration lại nếu migration này đã có trong source.
+Migration `SeedHanaShop15Rows` cập nhật dữ liệu mẫu lên đủ 15 dòng mỗi bảng. Migration `UpdateHanaShopProductAndCustomerSeeds` cập nhật tên/giá 15 sản phẩm, địa chỉ khách hàng và đồng bộ `OrderDetails.UnitPrice` với `Orders.TotalAmount`. Không cần tạo migration lại nếu các migration này đã có trong source.
 
 ## 4. Chạy API và WinForms
 
