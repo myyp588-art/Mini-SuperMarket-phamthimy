@@ -129,6 +129,7 @@ Khi thay đổi model trong tương lai, tạo migration mới bằng `Add-Migra
 Các bảng được lưu trong SQL Server database `HanaShopDb`.
 
 ## Thực hành Buổi 4 - Single-Form Shell, POS và RBAC
+Sinh viên: Phạm Thị My - MSSV: 2124110219. 
 
 ### Kiến trúc giao diện
 
