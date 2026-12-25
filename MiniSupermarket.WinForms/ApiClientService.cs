@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -9,10 +9,38 @@ namespace MiniSupermarket.WinForms
     {
         public static Uri ApiBaseAddress { get; } = new("https://localhost:7298/api/");
 
-        private static readonly HttpClient _client = new(new SessionBearerTokenHandler())
+        private static readonly HttpClient _authenticatedClient = new(new SessionBearerTokenHandler(CreateBaseHttpHandler()))
         {
-            BaseAddress = ApiBaseAddress
+            BaseAddress = ApiBaseAddress,
+            Timeout = TimeSpan.FromSeconds(30)
         };
+
+        private static readonly HttpClient _unauthenticatedClient = new(CreateBaseHttpHandler())
+        {
+            BaseAddress = ApiBaseAddress,
+            Timeout = TimeSpan.FromSeconds(30)
+        };
+
+        private static SocketsHttpHandler CreateBaseHttpHandler()
+        {
+            return new SocketsHttpHandler
+            {
+                AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,
+                AllowAutoRedirect = true,
+                UseProxy = false,
+                SslOptions = new System.Net.Security.SslClientAuthenticationOptions
+                {
+                    RemoteCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors) =>
+                    {
+                        if (sslPolicyErrors == System.Net.Security.SslPolicyErrors.None)
+                            return true;
+                        if (certificate?.Subject.Contains("localhost") == true)
+                            return true;
+                        return false;
+                    }
+                }
+            };
+        }
 
         public static HttpClient GetAuthenticatedClient()
         {
@@ -21,7 +49,12 @@ namespace MiniSupermarket.WinForms
                 throw new InvalidOperationException("Bạn cần đăng nhập trước khi gọi API.");
             }
 
-            return _client;
+            return _authenticatedClient;
+        }
+
+        public static HttpClient GetUnauthenticatedClient()
+        {
+            return _unauthenticatedClient;
         }
 
         public static async Task<T?> GetFromJsonAsync<T>(string requestUri)
@@ -88,11 +121,6 @@ namespace MiniSupermarket.WinForms
         {
             if (statusCode == HttpStatusCode.Unauthorized)
             {
-                MessageBox.Show(
-                    "Phiên đăng nhập không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại.",
-                    "Yêu cầu đăng nhập",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
                 return true;
             }
 
@@ -144,17 +172,18 @@ namespace MiniSupermarket.WinForms
                 MessageBoxIcon.Warning);
         }
 
-        private sealed class SessionBearerTokenHandler : DelegatingHandler
+        private sealed class SessionBearerTokenHandler(HttpMessageHandler innerHandler) : DelegatingHandler(innerHandler)
         {
-            public SessionBearerTokenHandler()
-                : base(new HttpClientHandler())
-            {
-            }
-
-            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
             {
                 request.Headers.Authorization = SessionManager.GetAuthorizationHeader();
-                return base.SendAsync(request, cancellationToken);
+                HttpResponseMessage response = await base.SendAsync(request, cancellationToken);
+                if (response.StatusCode == HttpStatusCode.Unauthorized)
+                {
+                    SessionManager.HandleUnauthorizedResponse();
+                }
+
+                return response;
             }
         }
     }

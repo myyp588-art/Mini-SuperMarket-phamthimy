@@ -14,6 +14,7 @@ namespace MiniSupermarket.WinForms
             InitializeComponent();
             lblUserInfo.Text = $"Nhân viên: {SessionManager.Username} | Vai trò: [{SessionManager.CurrentRole}]";
             _apiStatusTimer.Tick += ApiStatusTimer_Tick;
+            SessionManager.SessionExpired += SessionManager_SessionExpired;
             FormClosed += FormMainShell_FormClosed;
         }
 
@@ -50,7 +51,9 @@ namespace MiniSupermarket.WinForms
             bool isCashier = string.Equals(role, "Cashier", StringComparison.OrdinalIgnoreCase);
             bool isWarehouse = string.Equals(role, "Warehouse", StringComparison.OrdinalIgnoreCase);
             btnPOS.Visible = isAdmin || isCashier;
-            btnOrders.Visible = isAdmin;
+            btnOrders.Visible = isAdmin || isCashier;
+            btnOrdersList.Visible = isAdmin || isCashier;
+            btnOrderDetails.Visible = isAdmin || isCashier;
             btnProduct.Visible = isAdmin || isWarehouse;
             btnCategory.Visible = isAdmin || isWarehouse;
             btnCustomer.Visible = isAdmin || isCashier;
@@ -83,7 +86,7 @@ namespace MiniSupermarket.WinForms
         private void ArrangeSidebarButtons()
         {
             int top = lblLogo.Bottom + 6;
-            foreach (Button button in new[] { btnPOS, btnOrders, btnProduct, btnCategory, btnCustomer, btnReports, btnUserManage })
+            foreach (Button button in new[] { btnPOS, btnOrders, btnOrdersList, btnOrderDetails, btnProduct, btnCategory, btnCustomer, btnReports, btnUserManage })
             {
                 if (!button.Visible)
                 {
@@ -97,7 +100,7 @@ namespace MiniSupermarket.WinForms
 
         private void HighlightActiveButton(Button activeButton)
         {
-            foreach (Button button in new[] { btnPOS, btnOrders, btnProduct, btnCategory, btnCustomer, btnReports, btnUserManage })
+            foreach (Button button in new[] { btnPOS, btnOrders, btnOrdersList, btnOrderDetails, btnProduct, btnCategory, btnCustomer, btnReports, btnUserManage })
             {
                 button.BackColor = ReferenceEquals(button, activeButton)
                     ? Color.FromArgb(53, 75, 72)
@@ -129,7 +132,17 @@ namespace MiniSupermarket.WinForms
 
         private void btnOrders_Click(object sender, EventArgs e)
         {
-            if (RequireRole("Admin")) OpenChildForm(new FormOrders(), "Quản lý Đơn hàng", btnOrders);
+            if (RequireRole("Admin", "Cashier")) OpenChildForm(new FormOrders(), "Quản lý Đơn hàng", btnOrders);
+        }
+
+        private void btnOrdersList_Click(object sender, EventArgs e)
+        {
+            if (RequireRole("Admin", "Cashier")) OpenChildForm(new FormOrdersList(), "Orders", btnOrdersList);
+        }
+
+        private void btnOrderDetails_Click(object sender, EventArgs e)
+        {
+            if (RequireRole("Admin", "Cashier")) OpenChildForm(new FormOrderDetails(), "OrderDetails", btnOrderDetails);
         }
 
         private void btnProduct_Click(object sender, EventArgs e)
@@ -182,8 +195,33 @@ namespace MiniSupermarket.WinForms
             Close();
         }
 
+        private void SessionManager_SessionExpired()
+        {
+            if (IsDisposed || !IsHandleCreated)
+            {
+                return;
+            }
+
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)SessionManager_SessionExpired);
+                return;
+            }
+
+            _loggingOut = true;
+            _apiStatusTimer.Stop();
+            MessageBox.Show(
+                "Phiên đăng nhập không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại.",
+                "Yêu cầu đăng nhập",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+            Hide();
+            Close();
+        }
+
         private void FormMainShell_FormClosed(object? sender, FormClosedEventArgs e)
         {
+            SessionManager.SessionExpired -= SessionManager_SessionExpired;
             _apiStatusTimer.Stop();
             _apiStatusTimer.Dispose();
             _activeForm?.Dispose();

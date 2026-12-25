@@ -18,7 +18,7 @@ namespace MiniSupermarket.API.Controllers
         public OrdersController(SupermarketDbContext context) => _context = context;
 
         [HttpGet]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Cashier")]
         public async Task<IActionResult> GetOrders()
         {
             var orders = await _context.Orders.AsNoTracking()
@@ -29,13 +29,14 @@ namespace MiniSupermarket.API.Controllers
                     order.TotalAmount,
                     order.Status,
                     order.Customer == null ? "Khách lẻ" : order.Customer.CustomerName,
+                    order.Customer == null ? null : order.Customer.PhoneNumber,
                     order.User == null ? "" : order.User.Username))
                 .ToListAsync();
             return Ok(orders);
         }
 
         [HttpGet("{id:int}/details")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Cashier")]
         public async Task<IActionResult> GetOrderDetails(int id)
         {
             if (!await _context.Orders.AnyAsync(order => order.OrderId == id))
@@ -149,7 +150,7 @@ namespace MiniSupermarket.API.Controllers
         }
     }
 
-    public sealed record OrderSummaryDto(int OrderId, DateTime OrderDate, decimal TotalAmount, string Status, string? CustomerName, string? CashierName);
+    public sealed record OrderSummaryDto(int OrderId, DateTime OrderDate, decimal TotalAmount, string Status, string? CustomerName, string? CustomerPhone, string? CashierName);
 
     public sealed record OrderDetailDto(int OrderDetailId, int ProductId, string Barcode, string ProductName, int Quantity, decimal UnitPrice, decimal LineTotal);
 

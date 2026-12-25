@@ -5,11 +5,6 @@ namespace MiniSupermarket.WinForms
 {
     public partial class FormLogin : Form
     {
-        private static readonly HttpClient _client = new HttpClient
-        {
-            BaseAddress = ApiClientService.ApiBaseAddress
-        };
-
         public FormLogin()
         {
             InitializeComponent();
@@ -51,11 +46,12 @@ namespace MiniSupermarket.WinForms
                 return;
             }
 
-            btnLogin.Enabled = false;
+             btnLogin.Enabled = false;
             bool loginSucceeded = false;
             try
             {
-                using var response = await _client.PostAsJsonAsync("auth/login", new LoginRequest(username, password));
+                var client = ApiClientService.GetUnauthenticatedClient();
+                using var response = await client.PostAsJsonAsync("auth/login", new LoginRequest(username, password));
                 if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
                 {
                     ShowInlineError("Sai tài khoản hoặc mật khẩu.");

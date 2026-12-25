@@ -6,6 +6,8 @@ namespace MiniSupermarket.WinForms
         private SplitContainer splitOrders;
         private Label lblOrders;
         private Label lblSelectedOrder;
+        private Label lblFilter;
+        private TextBox txtFilter;
         private Button btnRefresh;
         private DataGridView dgvOrders;
         private DataGridView dgvOrderDetails;
@@ -21,6 +23,8 @@ namespace MiniSupermarket.WinForms
             splitOrders = new SplitContainer();
             lblOrders = new Label();
             lblSelectedOrder = new Label();
+            lblFilter = new Label();
+            txtFilter = new TextBox();
             btnRefresh = new Button();
             dgvOrders = new DataGridView();
             dgvOrderDetails = new DataGridView();
@@ -39,6 +43,8 @@ namespace MiniSupermarket.WinForms
             splitOrders.Orientation = Orientation.Horizontal;
             splitOrders.Panel1.Controls.Add(dgvOrders);
             splitOrders.Panel1.Controls.Add(btnRefresh);
+            splitOrders.Panel1.Controls.Add(txtFilter);
+            splitOrders.Panel1.Controls.Add(lblFilter);
             splitOrders.Panel1.Controls.Add(lblOrders);
             splitOrders.Panel2.Controls.Add(dgvOrderDetails);
             splitOrders.Panel2.Controls.Add(lblSelectedOrder);
@@ -53,7 +59,7 @@ namespace MiniSupermarket.WinForms
             lblOrders.Text = "Đơn hàng";
             // btnRefresh
             btnRefresh.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnRefresh.Location = new Point(872, 10);
+            btnRefresh.Location = new Point(872, 48);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(112, 32);
             btnRefresh.Text = "Tải lại";
@@ -64,14 +70,27 @@ namespace MiniSupermarket.WinForms
             dgvOrders.AllowUserToDeleteRows = false;
             dgvOrders.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvOrders.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvOrders.Location = new Point(14, 52);
+            dgvOrders.Location = new Point(14, 88);
             dgvOrders.MultiSelect = false;
             dgvOrders.Name = "dgvOrders";
             dgvOrders.ReadOnly = true;
             dgvOrders.RowHeadersVisible = false;
             dgvOrders.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvOrders.Size = new Size(970, 214);
+            dgvOrders.Size = new Size(970, 178);
             dgvOrders.SelectionChanged += dgvOrders_SelectionChanged;
+            dgvOrders.CellClick += dgvOrders_CellClick;
+            // filter toolbar
+            lblFilter.AutoSize = true;
+            lblFilter.Location = new Point(14, 54);
+            lblFilter.Name = "lblFilter";
+            lblFilter.Size = new Size(54, 20);
+            lblFilter.Text = "Lọc:";
+            txtFilter.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtFilter.Location = new Point(68, 50);
+            txtFilter.Name = "txtFilter";
+            txtFilter.PlaceholderText = "Mã đơn / SĐT / ngày (yyyy-MM-dd)";
+            txtFilter.Size = new Size(770, 27);
+            txtFilter.TextChanged += txtFilter_TextChanged;
             // lblSelectedOrder
             lblSelectedOrder.AutoSize = true;
             lblSelectedOrder.Font = new Font("Segoe UI", 13F, FontStyle.Bold);

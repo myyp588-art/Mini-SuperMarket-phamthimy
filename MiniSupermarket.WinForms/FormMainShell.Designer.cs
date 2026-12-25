@@ -12,6 +12,8 @@ namespace MiniSupermarket.WinForms
         private Label lblUserInfo;
         private Button btnPOS;
         private Button btnOrders;
+        private Button btnOrdersList;
+        private Button btnOrderDetails;
         private Button btnProduct;
         private Button btnCategory;
         private Button btnCustomer;
@@ -34,6 +36,8 @@ namespace MiniSupermarket.WinForms
             lblLogo = new Label();
             btnPOS = CreateSidebarButton("Bán hàng (POS)");
             btnOrders = CreateSidebarButton("Quản lý Đơn hàng");
+            btnOrdersList = CreateSidebarButton("Orders");
+            btnOrderDetails = CreateSidebarButton("OrderDetails");
             btnProduct = CreateSidebarButton("Quản lý Sản phẩm");
             btnCategory = CreateSidebarButton("Quản lý Danh mục");
             btnCustomer = CreateSidebarButton("Khách hàng Thân thiết");
@@ -56,6 +60,8 @@ namespace MiniSupermarket.WinForms
             panelSidebar.Controls.Add(btnCustomer);
             panelSidebar.Controls.Add(btnCategory);
             panelSidebar.Controls.Add(btnProduct);
+            panelSidebar.Controls.Add(btnOrderDetails);
+            panelSidebar.Controls.Add(btnOrdersList);
             panelSidebar.Controls.Add(btnOrders);
             panelSidebar.Controls.Add(btnPOS);
             panelSidebar.Controls.Add(lblLogo);
@@ -107,6 +113,8 @@ namespace MiniSupermarket.WinForms
             // navigation buttons
             ConfigureSidebarButton(btnPOS, "btnPOS", btnPOS_Click);
             ConfigureSidebarButton(btnOrders, "btnOrders", btnOrders_Click);
+            ConfigureSidebarButton(btnOrdersList, "btnOrdersList", btnOrdersList_Click);
+            ConfigureSidebarButton(btnOrderDetails, "btnOrderDetails", btnOrderDetails_Click);
             ConfigureSidebarButton(btnProduct, "btnProduct", btnProduct_Click);
             ConfigureSidebarButton(btnCategory, "btnCategory", btnCategory_Click);
             ConfigureSidebarButton(btnCustomer, "btnCustomer", btnCustomer_Click);
